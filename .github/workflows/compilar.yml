@@ -1,0 +1,15 @@
+name: Compilar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet publish DS4Windows/DS4WinWPF.csproj -c Release -p:Platform=x64 -r win-x64 --self-contained true -o saida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DS4Windows-adaptado
+          path: saida
