@@ -107,6 +107,7 @@ namespace DS4Windows.InputDevices
             byte[] report = new byte[Math.Max(1, (int)hDevice.Capabilities.InputReportByteLength)];
             var clock = Stopwatch.StartNew();
             var lastVib = new Vib();
+            Debouncer = SetupDebouncer();
             try
             {
                 if (!isXInput) data = ReadCaps();
